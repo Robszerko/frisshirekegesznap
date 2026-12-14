@@ -19,26 +19,32 @@ body{
     radial-gradient(1200px 700px at 50% -10%,#5a4632 0%,transparent 60%),
     repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 140px),
     linear-gradient(180deg,#3d2f21,#2b2016 55%,#211810);
-  min-height:100vh;padding:14px 10px 28px;
+  height:100dvh;padding:0;overflow:hidden;
 }
 a{color:inherit}
 button{font-family:"Libre Franklin",system-ui,sans-serif;cursor:pointer}
-.toolbar{max-width:1060px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;color:#e9dcc0}
-.toolbar .brand{font-family:"Libre Franklin",sans-serif;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.toolbar{position:fixed;top:8px;right:10px;z-index:50;display:flex;gap:8px;align-items:center;color:#e9dcc0;background:rgba(33,24,16,.72);border:1px solid rgba(233,220,192,.4);border-radius:999px;padding:4px 6px 4px 14px;backdrop-filter:blur(4px)}
+.toolbar .brand{display:none}
 .toolbar .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .search{display:flex;align-items:center;gap:6px;background:rgba(243,234,211,.12);border:1px solid rgba(233,220,192,.45);border-radius:999px;padding:5px 6px 5px 14px}
 .search input{background:transparent;border:0;outline:0;color:#f7efdb;font:600 .9rem "Libre Franklin",sans-serif;width:170px}
 .search input::placeholder{color:rgba(233,220,192,.7)}
 .search button,.refresh-btn{background:#8c1d18;color:#fff7e6;border:1px solid #6d130f;border-radius:999px;padding:7px 16px;font-weight:800;font-size:.85rem}
 .status{font:600 .8rem "Libre Franklin",sans-serif;color:rgba(233,220,192,.9);font-variant-numeric:tabular-nums}
-.book{max-width:1180px;margin:0 auto;perspective:2200px;position:relative}
-.spread{display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;filter:drop-shadow(0 30px 45px rgba(0,0,0,.55))}
-.spread.single{grid-template-columns:minmax(0,760px);justify-content:center}
+.book{width:100vw;height:100dvh;margin:0;perspective:2400px;position:relative}
+.spread{display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;height:100%;width:100%}
+.spread.single{grid-template-columns:1fr;justify-content:stretch}
 .spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:34px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,transparent,rgba(70,48,20,.28),rgba(255,250,230,.35),rgba(70,48,20,.30),transparent);z-index:3}
 .spread.single::after{display:none}
-.flip-leaf{position:absolute;top:0;bottom:0;width:50%;z-index:8;transform-style:preserve-3d;pointer-events:none;overflow:hidden}
-.flip-leaf.next{right:0;transform-origin:left center;animation:leafNext .72s cubic-bezier(.35,.05,.25,1) both}
-.flip-leaf.prev{left:0;transform-origin:right center;animation:leafPrev .72s cubic-bezier(.35,.05,.25,1) both}
+.flip-leaf{position:absolute;top:0;bottom:0;width:50%;z-index:8;transform-style:preserve-3d;pointer-events:none;overflow:hidden;will-change:transform}
+.flip-leaf .shade{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,rgba(60,40,15,.55),transparent 45%,rgba(255,252,240,.35) 70%,rgba(60,40,15,.35));opacity:0}
+.flip-shadow{position:absolute;top:0;bottom:0;width:50%;z-index:7;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(40,26,10,.5));opacity:0}
+.minihead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:3px double #211a12;padding-bottom:5px;font:700 .72rem "Libre Franklin",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5c4a30}
+.minihead .mh-title{font-family:"UnifrakturMaguntia","Playfair Display",serif;font-size:1.25rem;letter-spacing:0;text-transform:none;color:#211a12}
+.toc button:hover{background:rgba(140,29,24,.08);color:#8c1d18}
+.toc button{cursor:pointer}
+.flip-leaf.next{right:0;transform-origin:left center}
+.flip-leaf.prev{left:0;transform-origin:right center}
 .flip-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;background:linear-gradient(100deg,#e7d9b8,#f7efdb 55%,#e9dab6);box-shadow:inset 0 0 45px rgba(90,64,30,.28)}
 .flip-face.back{transform:rotateY(180deg)}
 .flip-face .paper{box-shadow:none;min-height:100%;height:100%;overflow:hidden}
@@ -69,7 +75,7 @@ button{font-family:"Libre Franklin",system-ui,sans-serif;cursor:pointer}
     repeating-linear-gradient(0deg,rgba(90,70,40,.025) 0 1px,transparent 1px 4px),
     linear-gradient(100deg,#e7d9b8 0%,#f4ead0 4%,#f7efdb 50%,#f1e5c8 96%,#e2d2ac 100%);
   box-shadow:0 30px 70px -25px rgba(0,0,0,.75),0 4px 14px rgba(0,0,0,.5),inset 14px 0 28px -18px rgba(90,64,30,.55),inset -10px 0 22px -16px rgba(90,64,30,.45);
-  padding:24px clamp(16px,3vw,38px) 18px;min-height:min(1250px,calc(100vh - 145px));height:100%;
+  padding:20px clamp(16px,3vw,44px) 64px;height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(90,64,30,.5) transparent;
   transform-origin:left center;backface-visibility:hidden;
 }
 .paper::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
@@ -123,8 +129,8 @@ figcaption{font-size:.82rem;font-style:italic;color:#5c4a30;padding-top:5px;bord
 .time{font:800 .74rem "Libre Franklin",sans-serif;color:#8c1d18;font-variant-numeric:tabular-nums;letter-spacing:.06em}
 .src{font:700 .74rem "Libre Franklin",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6b5636}
 .fresh-tag{display:inline-block;background:#8c1d18;color:#fff7e6;font:800 .66rem "Libre Franklin",sans-serif;letter-spacing:.14em;padding:2px 7px;border-radius:2px;vertical-align:2px;margin-left:6px}
-.pager{max-width:1060px;margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e9dcc0}
-.pager button{background:rgba(243,234,211,.12);color:#f7efdb;border:1px solid rgba(233,220,192,.55);border-radius:999px;padding:10px 20px;font-weight:800}
+.pager{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:50;display:flex;align-items:center;gap:14px;color:#e9dcc0;background:rgba(33,24,16,.78);border:1px solid rgba(233,220,192,.45);border-radius:999px;padding:6px 8px;backdrop-filter:blur(4px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.pager button{background:rgba(243,234,211,.14);color:#f7efdb;border:1px solid rgba(233,220,192,.55);border-radius:999px;padding:9px 18px;font-weight:800}
 .pager button:disabled{opacity:.35;cursor:default}
 .pageno{font:700 .86rem "Libre Franklin",sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:center}
 .footline{display:flex;justify-content:space-between;gap:10px;border-top:3px double #211a12;margin-top:20px;padding-top:8px;
@@ -132,16 +138,16 @@ figcaption{font-size:.82rem;font-style:italic;color:#5c4a30;padding-top:5px;bord
 .empty{font-style:italic;text-align:center;padding:40px 10px}
 mark{background:#e8cf8f;padding:0 1px}
 @media (max-width:900px){
-  .spread{grid-template-columns:minmax(0,760px);justify-content:center}.spread::after{display:none}
+  .spread{grid-template-columns:1fr}.spread::after{display:none}
   .flip-leaf{width:100%}.flip-leaf.next{transform-origin:left center}.flip-leaf.prev{transform-origin:right center}
 }
 @media (max-width:760px){
-  body{padding:10px 6px 22px;font-size:16px}
+  body{padding:0;font-size:16px}
   .lead{grid-template-columns:1fr}
   .side{border-left:0;padding-left:0;border-top:1px solid rgba(33,26,18,.55);padding-top:14px}
   .cols{column-count:1}
   .toc{columns:1}.humor{grid-template-columns:1fr}.wxgrid{grid-template-columns:1fr}
-  .paper{min-height:70vh}
+  .paper{height:100%}
 }
 </style>
 </head>
@@ -149,6 +155,7 @@ mark{background:#e8cf8f;padding:0 1px}
 <div class="toolbar">
   <div class="brand">Friss hírek egész nap · lapozható újság</div>
   <div class="tools">
+    <button class="sound-btn" id="fsBtn" type="button">Teljes képernyő</button>
     <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">Lapozáshang: be</button>
     <span class="status" id="status">Betöltés…</span>
   </div>
@@ -319,6 +326,9 @@ function masthead(){
     '<div class="dateline"><span>'+esc(fmtDate(now))+'</span><span>Frissítve: '+
     (state.lastFetch?esc(fmtTime(state.lastFetch)):"—")+'</span><span>Ára: egy kattintás</span></div>';
 }
+function minihead(idx,total){
+  return '<div class="minihead"><span class="mh-title">Friss hírek egész nap</span><span>'+esc(fmtDate(new Date()))+'</span><span>'+(idx+1)+'. oldal / '+total+'</span></div>';
+}
 function indexNav(active){
   var tabs=[{id:"cimlap",title:"Címlap"},{id:"legfrissebb",title:"Legfrissebb"}].concat(SECTIONS);
   return '<nav class="index">'+tabs.map(function(t){
@@ -382,34 +392,74 @@ function seededPick(list,offset){
   var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate()+(offset||0);
   return list[Math.abs(seed)%list.length];
 }
+var lastPick={};
+function freshPick(list,key){
+  if(list.length<2)return list[0];
+  var i;
+  do{i=Math.floor(Math.random()*list.length);}while(i===lastPick[key]);
+  lastPick[key]=i;return list[i];
+}
 function humorPage(){
-  var joke=seededPick([
+  var joke=freshPick([
     "— Miért nem lehet a hírlapot titokban olvasni? — Mert előbb-utóbb mindenki megtudja, mi van benne.",
     "— Mit mond az újságíró a nyomdásznak? — Csak semmi nyomás, de holnapra kész legyen!",
     "— Miért szereti a szerkesztő a kávét? — Mert attól lesznek igazán frissek a hírek.",
     "— Hogy hívják a lassú hírt? — Tegnapi újság.",
-    "— Miért ül a riporter a számítógép előtt esernyővel? — Mert felhős a tárhely."
-  ],1);
-  var fact=seededPick([
+    "— Miért ül a riporter a számítógép előtt esernyővel? — Mert felhős a tárhely.",
+    "— Mi a különbség a hír és a pletyka között? — A hírt kinyomtatják, a pletykát továbbadják.",
+    "— Miért nem vitatkozik a szerkesztő a betűkkel? — Mert azok mindig a helyükön vannak.",
+    "— Mit mond a címlap a hátlapnak? — Te mindig a végére maradsz!",
+    "— Miért jó az újság reggel? — Mert még a kávé előtt felébreszt.",
+    "— Hogy hívják a vicces rovat szerkesztőjét? — Poénfőnök.",
+    "— Miért lapoz a macska újságot? — Keresi a halpiaci híreket.",
+    "— Mit csinál a nyomda éjszaka? — Álmodik a holnapi címlapról.",
+    "— Miért nem lehet az időjárást meglepni? — Mert mindig előre jelzik.",
+    "— Mi a riporter kedvenc étele? — A friss hír, még melegen.",
+    "— Miért ül a bagoly a szerkesztőségben? — Ő az éjszakai ügyeletes.",
+    "— Hogy kezdődik minden jó újság? — Lapozással."
+  ],"joke");
+  var fact=freshPick([
     "Ezen a napon a régi lapok címlapján még kézzel szedett betűk sorakoztak, a hírek pedig vonattal érkeztek a szerkesztőségbe.",
     "A régi újságokban az időjárás-jelentés gyakran csak ennyi volt: „Változékony idő várható.”",
     "A századfordulós lapokban az apróhirdetés volt a közösségi média: eladó zongora, elveszett kutya, kiadó szoba.",
-    "A nyomdászok egykor fordítva olvasták a szöveget, és mégis kevesebb hibával, mint ma az automatikus javítás."
-  ],2);
-  var puzzle=seededPick([
+    "A nyomdászok egykor fordítva olvasták a szöveget, és mégis kevesebb hibával, mint ma az automatikus javítás.",
+    "Az első magyar újságok még hetente egyszer jelentek meg, a friss hír fogalma egészen mást jelentett.",
+    "A régi szerkesztőségekben a telefon volt a leggyorsabb hírforrás, a futár a második.",
+    "Egykor a lapok utolsó oldalán vasúti menetrend állt, azt olvasták a legtöbben.",
+    "A karikatúra régen egyetlen rajzban mondta el azt, amit ma tíz komment sem."
+  ],"fact");
+  var puzzle=freshPick([
     "Melyik szó hiányzik? ÚJSÁG — ROVAT — CÍMLAP — ? (Megoldás: bármelyik, amit a szerkesztő reggel kitalál.)",
     "Hány betűből áll a „friss hírek”? Számolja meg, közben lapozzon egyet!",
-    "Találja ki: papírból van, mégis beszél, reggel érkezik, este már történelem. (Újság.)"
-  ],3);
+    "Találja ki: papírból van, mégis beszél, reggel érkezik, este már történelem. (Újság.)",
+    "Mi az: minden reggel új, este már régi, mégis mindenki keresi? (A napi lap.)",
+    "Rakja sorba: lap, cím, rovat, hír. (A szerkesztő szerint: hír, cím, rovat, lap.)",
+    "Melyik hónapban lapoznak a legtöbben? (Amelyikben hosszúak az esték.)",
+    "Miért nem lehet az újságot visszafelé olvasni? (Lehet, csak a hírek előbb történnek.)"
+  ],"puzzle");
+  var ad=freshPick([
+    "<p><b>ELADÓ</b> alig használt tegnapi újság, hírekkel együtt. Ár: egy mosoly.</p><p><b>KERESEK</b> elveszett szabadidőt, jutalom: egy csésze tea.</p>",
+    "<p><b>ELADÓ</b> használt esernyő, csak esőben próbált. Ár: megegyezés szerint.</p><p><b>KIADÓ</b> napos ablakpárkány macskának, hosszú távra.</p>",
+    "<p><b>KERESEK</b> elveszett fél pár zoknit, párja nagyon várja.</p><p><b>ELADÓ</b> csendes ébresztőóra, csak suttog.</p>",
+    "<p><b>ELADÓ</b> tavalyi naptár, minden napja szabad.</p><p><b>KERESEK</b> jó könyvet esős délutánokra.</p>",
+    "<p><b>KIADÓ</b> kerti szék naplementenézéshez, teával együtt.</p><p><b>ELADÓ</b> biciklicsengő, dallamos hangú.</p>"
+  ],"ad");
+  var rule=freshPick([
+    "<p>Újságot más vállán át olvasni csak akkor illik, ha a másik is nevet a viccen.</p><p>Lapozáskor a papírt nem tépjük, a hírt nem kiabáljuk.</p>",
+    "<p>Kávét újság fölött inni szabad, de csak a vicces oldalnál kockázatos.</p><p>A címlapot nem hajtogatjuk repülővé, amíg más is olvasná.</p>",
+    "<p>Aki először lapoz, az mondja meg a jó hírt is.</p><p>Rejtvényt ceruzával töltünk, a megoldást nem lesünk.</p>",
+    "<p>Az időjárásról vitatkozni lehet, az esővel nem.</p><p>Horoszkópot olvasni szabad, hinni benne csak szórakozásból.</p>"
+  ],"rule");
   var signs=["Kos","Bika","Ikrek","Rák","Oroszlán","Szűz","Mérleg","Skorpió","Nyilas","Bak","Vízöntő","Halak"];
-  var horo=signs.map(function(z,i){return '<p><b>'+z+':</b> '+seededPick(["Ma egy jó hír találja meg, érdemes lapozni.","A türelem ma kifizetődik, különösen sorban álláskor.","Egy régi ismerős üzenete felvidítja a napját.","Ma érdemes korán kelni, a friss hírek önre várnak."],i+4)+'</p>';}).join("");
+  var horoLines=["Ma egy jó hír találja meg, érdemes lapozni.","A türelem ma kifizetődik, különösen sorban álláskor.","Egy régi ismerős üzenete felvidítja a napját.","Ma érdemes korán kelni, a friss hírek önre várnak.","Egy váratlan mosoly ma többet ér egy címlapnál.","Ma a lassú reggeli hozza a legjobb ötletet.","Egy régi terv ma újra életre kelhet.","Ma érdemes meghallgatni másokat, jó hír lapul a részletekben."];
+  var horo=signs.map(function(z){return '<p><b>'+z+':</b> '+freshPick(horoLines,"horo"+z)+'</p>';}).join("");
   return '<div class="stars">✦ ✦ ✦</div><div class="humor">'+
-  '<div class="hblock wide"><h5>A nap vicce</h5><p style="text-align:center;font-size:1.08rem">'+esc(joke)+'</p></div>'+
+  '<div class="hblock wide"><h5>A nap vicce · minden lapozáskor új</h5><p style="text-align:center;font-size:1.08rem">'+esc(joke)+'</p></div>'+
   '<div class="hblock"><h5>Ezen a napon történt</h5><p>'+esc(fact)+'</p></div>'+
   '<div class="hblock"><h5>Rejtvény a kávé mellé</h5><p>'+esc(puzzle)+'</p></div>'+
   '<div class="hblock wide"><h5>Horoszkóp · csak szórakozásból</h5><div style="columns:2;column-gap:26px">'+horo+'</div></div>'+
-  '<div class="hblock"><h5>Apróhirdetés</h5><p><b>ELADÓ</b> alig használt tegnapi újság, hírekkel együtt. Ár: egy mosoly.</p><p><b>KERESEK</b> elveszett szabadidőt, jutalom: egy csésze tea.</p></div>'+
-  '<div class="hblock"><h5>Illemszabályok</h5><p>Újságot más vállán át olvasni csak akkor illik, ha a másik is nevet a viccen.</p><p>Lapozáskor a papírt nem tépjük, a hírt nem kiabáljuk.</p></div>'+
+  '<div class="hblock"><h5>Apróhirdetés</h5>'+ad+'</div>'+
+  '<div class="hblock"><h5>Illemszabályok</h5>'+rule+'</div>'+
   '</div><div class="stars">✦ ✦ ✦</div>';
 }
 function contentsPage(pages){
@@ -421,7 +471,7 @@ function contentsPage(pages){
   return '<form class="searchpage" id="searchForm"><input id="searchInput" type="search" placeholder="Keresés név vagy hír alapján…" aria-label="Keresés a hírekben" value="'+esc(state.query)+'"><button type="submit">Keresés</button></form>'+
   '<p style="font-style:italic;text-align:center">A keresés ezen az oldalon található, a frissítés a címlapon, fixen.</p>'+
   '<div class="toc">'+rows+'</div>'+
-  '<div class="box"><h5>Szerkesztőségi üzenet</h5><p style="margin:0">Lapozzon gombokkal, húzással vagy nyilakkal. Asztali nézetben dupla oldal látszik, mobilon egy lap. A lapozás hangja a felső kapcsolóval némítható.</p></div>';
+  '<div class="box"><h5>Szerkesztőségi üzenet</h5><p style="margin:0">Kattintson egy rovatra, és oda lapozunk. Lapozni gombokkal, a papírt húzva vagy nyilakkal is lehet: asztalon dupla oldal, mobilon egy lap tölti ki a képernyőt.</p></div>';
 }
 function buildPages(){
   var pages=[],all=dayItems(allItems());
@@ -467,13 +517,13 @@ function pageHtml(pg,idx,total){
         return '<div class="mini"><span class="t">'+esc(fmtTime(itemDate(it)))+'</span> <span class="src">'+esc(it.s)+
         (isFresh(it)?'<span class="fresh-tag">FRISS</span>':'')+'</span><a href="'+esc(it.l)+'" target="_blank" rel="noopener">'+esc(it.t)+'</a></div>';}).join("")+'</div>';
   }else if(pg.id==="tartalom"){
-    html=masthead()+'<div class="pagehead"><div class="over">Rovatmutató</div><h2>Tartalom és keresés</h2></div><hr class="rule">'+contentsPage(state.pages);
+    html=minihead(idx,total)+'<div class="pagehead"><div class="over">Rovatmutató</div><h2>Tartalom és keresés</h2></div><hr class="rule">'+contentsPage(state.pages);
   }else if(pg.id==="idojaras"){
-    html=masthead()+'<div class="pagehead"><div class="over">Teljes lap · Nyíregyháza</div><h2>Időjárás</h2></div><hr class="rule">'+weatherPage();
+    html=minihead(idx,total)+'<div class="pagehead"><div class="over">Teljes lap · Nyíregyháza</div><h2>Időjárás</h2></div><hr class="rule">'+weatherPage();
   }else if(pg.id==="humor"){
-    html=masthead()+'<div class="pagehead"><div class="over">Könnyed rovat</div><h2>Humor és érdekességek</h2></div><hr class="rule">'+humorPage();
+    html=minihead(idx,total)+'<div class="pagehead"><div class="over">Könnyed rovat</div><h2>Humor és érdekességek</h2></div><hr class="rule">'+humorPage();
   }else{
-    html=masthead()+
+    html=minihead(idx,total)+
       '<div class="pagehead"><div class="over">'+(pg.id==="kereses"?"Keresési eredmények · "+pg.total+" találat":"Rovat")+
       '</div><h2>'+esc(pg.title)+'</h2></div><hr class="rule">';
     html+=pg.items&&pg.items.length?'<div class="cols" style="column-count:1">'+pg.items.map(function(it,i){return storyHtml(it,i%4===0);}).join("")+'</div>'
@@ -518,37 +568,85 @@ function render(dir,oldHtml){
   var idxs=visibleIdxs();
   spreadEl.className="spread"+(idxs.length===1?" single":"");
   spreadEl.innerHTML=idxs.map(function(i){return pageHtml(state.pages[i],i,state.pages.length);}).join("");
-  if(dir&&oldHtml&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    var leaf=document.createElement("div");
-    leaf.className="flip-leaf "+(dir>0?"next":"prev");
-    leaf.innerHTML='<div class="flip-face front">'+oldHtml+'</div><div class="flip-face back">'+
-      pageHtml(state.pages[idxs[dir>0?idxs.length-1:0]],idxs[dir>0?idxs.length-1:0],state.pages.length)+'</div>';
-    spreadEl.appendChild(leaf);
-    setTimeout(function(){if(leaf.parentNode)leaf.parentNode.removeChild(leaf);},780);
-  }
   var pg=state.pages[state.page];
   pageNo.textContent=idxs.map(function(i){return i+1;}).join("–")+" / "+state.pages.length+" oldal · "+pg.title;
   prevBtn.disabled=state.page<=0;
   nextBtn.disabled=idxs[idxs.length-1]>=state.pages.length-1;
   startHourTimer();
 }
+var flipping=false;
+function stepTarget(dir){
+  if(!isDesktop()||state.query)return Math.max(0,Math.min(state.pages.length-1,state.page+dir));
+  if(dir>0)return state.page===0?1:Math.min(state.pages.length-1,state.page+2);
+  return state.page<=1?0:state.page-2;
+}
+function makeLeaf(dir,target){
+  var oldIdxs=visibleIdxs();
+  var frontIdx=dir>0?oldIdxs[oldIdxs.length-1]:oldIdxs[0];
+  var frontHtml=pageHtml(state.pages[frontIdx],frontIdx,state.pages.length);
+  var oldPage=state.page;
+  state.page=spreadStart(target);
+  render(0);
+  var newIdxs=visibleIdxs();
+  var backIdx=dir>0?newIdxs[0]:newIdxs[newIdxs.length-1];
+  var backHtml=pageHtml(state.pages[backIdx],backIdx,state.pages.length);
+  var leaf=document.createElement("div");
+  leaf.className="flip-leaf "+(dir>0?"next":"prev");
+  if(newIdxs.length===1&&oldIdxs.length===1)leaf.style.width="100%";
+  leaf.innerHTML='<div class="flip-face front">'+frontHtml+'<div class="shade"></div></div>'+
+    '<div class="flip-face back">'+backHtml+'<div class="shade"></div></div>';
+  var shadow=document.createElement("div");
+  shadow.className="flip-shadow";
+  shadow.style.width=leaf.style.width||"50%";
+  shadow.style[dir>0?"left":"right"]="0";
+  spreadEl.appendChild(shadow);spreadEl.appendChild(leaf);
+  return {leaf:leaf,shadow:shadow,oldPage:oldPage,dir:dir};
+}
+function setLeafProgress(ctx,p){
+  p=Math.max(0,Math.min(1,p));
+  var ang=(ctx.dir>0?-180:180)*p;
+  var bend=Math.sin(p*Math.PI);
+  ctx.leaf.style.transform="rotateY("+ang+"deg) skewY("+(ctx.dir*bend*1.6)+"deg) scaleX("+(1-bend*.035)+")";
+  ctx.leaf.style.filter="brightness("+(1-bend*.16)+")";
+  ctx.leaf.querySelectorAll(".shade").forEach(function(sh){sh.style.opacity=bend*.85;});
+  ctx.shadow.style.opacity=bend*.8;
+  ctx.shadow.style.transform="scaleX("+(0.3+bend)+")";
+  ctx.shadow.style.transformOrigin=ctx.dir>0?"left center":"right center";
+}
+function finishLeaf(ctx,complete){
+  if(ctx.leaf.parentNode)ctx.leaf.parentNode.removeChild(ctx.leaf);
+  if(ctx.shadow.parentNode)ctx.shadow.parentNode.removeChild(ctx.shadow);
+  if(!complete){state.page=ctx.oldPage;render(0);}
+  flipping=false;
+}
+function animateFlip(dir,target){
+  if(flipping)return;
+  target=spreadStart(target);
+  if(target===state.page)return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){state.page=target;render(0);return;}
+  flipping=true;playFlipSound();
+  var ctx=makeLeaf(dir,target),start=null,dur=780;
+  function frame(ts){
+    if(!start)start=ts;
+    var p=Math.min(1,(ts-start)/dur);
+    var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    setLeafProgress(ctx,e);
+    if(p<1)requestAnimationFrame(frame);else finishLeaf(ctx,true);
+  }
+  requestAnimationFrame(frame);
+}
 function gotoPage(idx,dir){
   var target=spreadStart(idx);
-  if(target===state.page&&dir)return;
-  var oldIdxs=visibleIdxs();
-  var oldHtml=pageHtml(state.pages[dir>0?oldIdxs[oldIdxs.length-1]:oldIdxs[0]],dir>0?oldIdxs[oldIdxs.length-1]:oldIdxs[0],state.pages.length);
-  state.page=target;
-  if(dir)playFlipSound();
-  render(dir||0,oldHtml);
-  window.scrollTo({top:0,behavior:"smooth"});
+  if(target===state.page)return;
+  animateFlip(dir||(target>state.page?1:-1),target);
 }
-function step(dir){
-  if(!isDesktop()||state.query){gotoPage(state.page+dir,dir);return;}
-  if(dir>0)gotoPage(state.page===0?1:state.page+2,1);
-  else gotoPage(state.page<=1?0:state.page-2,-1);
-}
+function step(dir){animateFlip(dir,stepTarget(dir));}
 prevBtn.onclick=function(){step(-1);};
 nextBtn.onclick=function(){step(1);};
+document.getElementById("fsBtn").onclick=function(){
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
+};
 document.getElementById("soundBtn").onclick=function(){
   state.sound=!state.sound;
   this.textContent="Lapozáshang: "+(state.sound?"be":"ki");
@@ -575,12 +673,42 @@ document.addEventListener("keydown",function(e){
   if(e.key==="ArrowRight")step(1);
   if(e.key==="ArrowLeft")step(-1);
 });
-var touchX=null;
-spreadEl.addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;},{passive:true});
-spreadEl.addEventListener("touchend",function(e){
-  if(touchX===null)return;var dx=e.changedTouches[0].clientX-touchX;touchX=null;
-  if(dx<-55)step(1);else if(dx>55)step(-1);
-},{passive:true});
+var drag=null;
+spreadEl.addEventListener("pointerdown",function(e){
+  if(flipping||e.target.closest("a,button,input,form"))return;
+  drag={x:e.clientX,y:e.clientY,ctx:null,dir:0,p:0,id:e.pointerId};
+});
+spreadEl.addEventListener("pointermove",function(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  var dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.ctx){
+    if(Math.abs(dx)<14||Math.abs(dx)<Math.abs(dy)*1.4)return;
+    drag.dir=dx<0?1:-1;
+    var target=stepTarget(drag.dir);
+    if(spreadStart(target)===state.page){drag=null;return;}
+    flipping=true;drag.ctx=makeLeaf(drag.dir,target);playFlipSound();
+  }
+  var w=spreadEl.clientWidth/(isDesktop()&&visibleIdxs().length>1?1:1);
+  drag.p=Math.max(0,Math.min(1,Math.abs(dx)/(w*.55)));
+  setLeafProgress(drag.ctx,drag.p);
+  e.preventDefault();
+});
+function endDrag(){
+  if(!drag)return;
+  var d=drag;drag=null;
+  if(!d.ctx)return;
+  var complete=d.p>.28,from=d.p,start=null;
+  function frame(ts){
+    if(!start)start=ts;
+    var t=Math.min(1,(ts-start)/320);
+    var p=complete?from+(1-from)*t:from*(1-t);
+    setLeafProgress(d.ctx,p);
+    if(t<1)requestAnimationFrame(frame);else finishLeaf(d.ctx,complete);
+  }
+  requestAnimationFrame(frame);
+}
+spreadEl.addEventListener("pointerup",endDrag);
+spreadEl.addEventListener("pointercancel",endDrag);
 var resizeTimer=null;
 window.addEventListener("resize",function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(function(){render(0);},180);});
 function startHourTimer(){
